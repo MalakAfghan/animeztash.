@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090811">
+  <meta name="description" content="Animeztash — discover anime, track episodes and watch licensed releases.">
+  <title>Animeztash — Anime, beautifully organized</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span> ANIMEZTASH<span class="dot">.</span></a>
+    <nav><a class="active" href="#home">Home</a><a href="#catalog">Browse</a><a href="#schedule">Schedule</a></nav>
+    <button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR ANIME DESTINATION</p>
+        <p class="hero-kicker">THE NEXT EPISODE STARTS HERE</p>
+        <h1>Stories that<br><em>stay with you.</em></h1>
+        <p class="hero-copy">Discover new releases, explore your next favorite series, and watch licensed episodes in one beautifully simple place.</p>
+        <div class="hero-actions"><a class="button primary" href="#catalog">Explore anime <span>↗</span></a><a class="button ghost" href="#schedule">Episode schedule</a></div>
+        <div class="hero-meta"><span>✦ Curated discovery</span><span>•</span><span>Hindi dub filters</span><span>•</span><span>Ad-free experience</span></div>
+      </div>
+      <div class="hero-label">ANIMEZTASH ORIGINAL EXPERIENCE <span>01 / DISCOVER</span></div>
+    </section>
+
+    <section class="content-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT OBSESSION</p><h2>Explore anime</h2></div>
+        <span class="section-note">A growing collection, picked for you.</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles, genres..." autocomplete="off"></label>
+        <select id="languageFilter" aria-label="Filter by audio language"><option value="all">All audio</option><option value="Hindi">Hindi dub</option><option value="Japanese">Japanese audio</option><option value="English">English dub</option></select>
+        <select id="genreFilter" aria-label="Filter by genre"><option value="all">All genres</option><option>Action</option><option>Adventure</option><option>Fantasy</option><option>Drama</option><option>Comedy</option></select>
+      </div>
+      <div class="anime-grid" id="animeGrid" aria-live="polite"></div>
+      <p class="demo-note">Preview catalog: replace sample entries with titles and artwork you have permission to use.</p>
+    </section>
+
+    <section class="schedule-section" id="schedule">
+      <div><p class="eyebrow">NEVER MISS A RELEASE</p><h2>Coming up next</h2><p class="muted">Add confirmed release times for the titles you are licensed to distribute.</p></div>
+      <div class="schedule-card"><div class="schedule-date"><strong>MON</strong><span>—</span></div><div><strong>Episode schedule</strong><p>Release dates will appear here when configured.</p></div><span class="schedule-arrow">↗</span></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">A</span> ANIMEZTASH<span class="dot">.</span></a><p>Independent anime discovery and licensed streaming.</p><span>© <span id="year"></span> Animeztash. All rights reserved.</span></footer>
+
+  <dialog id="watchDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+    <div class="player-frame" id="playerFrame"><div class="player-placeholder"><span class="play-symbol">▶</span><p>Select a licensed video source in your catalog settings.</p></div></div>
+    <div class="dialog-info"><p class="eyebrow" id="dialogMeta">ANIMEZTASH PLAYER</p><h2 id="dialogTitle">Title</h2><p id="dialogDescription" class="muted"></p><p class="license-note">Only stream videos you own or are authorized to distribute. This starter site does not include third-party episodes.</p></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
