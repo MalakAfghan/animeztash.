@@ -3,58 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090811">
-  <meta name="description" content="Animeztash — discover anime, track episodes and watch licensed releases.">
-  <title>Animeztash — Anime, beautifully organized</title>
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Animeztash — discover anime, explore seasons, and find official viewing options.">
+  <title>Animeztash — Discover Anime</title>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link rel="preconnect" href="https://s4.anilist.co">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">A</span> ANIMEZTASH<span class="dot">.</span></a>
-    <nav><a class="active" href="#home">Home</a><a href="#catalog">Browse</a><a href="#schedule">Schedule</a></nav>
-    <button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button>
+    <a class="brand" href="#"><span class="brand-mark">A</span> ANIME<span>ZTASH</span></a>
+    <nav><a href="#discover">Discover</a><a href="#schedule">Season</a></nav>
+    <span class="live-dot">LIVE CATALOGUE</span>
   </header>
 
-  <main id="home">
+  <main>
     <section class="hero">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> YOUR ANIME DESTINATION</p>
-        <p class="hero-kicker">THE NEXT EPISODE STARTS HERE</p>
-        <h1>Stories that<br><em>stay with you.</em></h1>
-        <p class="hero-copy">Discover new releases, explore your next favorite series, and watch licensed episodes in one beautifully simple place.</p>
-        <div class="hero-actions"><a class="button primary" href="#catalog">Explore anime <span>↗</span></a><a class="button ghost" href="#schedule">Episode schedule</a></div>
-        <div class="hero-meta"><span>✦ Curated discovery</span><span>•</span><span>Hindi dub filters</span><span>•</span><span>Ad-free experience</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT ANIME OBSESSION</p>
+        <h1>Find your next<br><span>world to explore.</span></h1>
+        <p class="intro">Explore anime titles, artwork, genres and release information — updated from a public anime database.</p>
+        <a class="primary-btn" href="#discover">Explore anime <span>↗</span></a>
       </div>
-      <div class="hero-label">ANIMEZTASH ORIGINAL EXPERIENCE <span>01 / DISCOVER</span></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="hero-letter">ア</div><div class="hero-caption">ANIME / DISCOVERY</div>
+      </div>
     </section>
 
-    <section class="content-section" id="catalog">
-      <div class="section-heading">
-        <div><p class="eyebrow">FIND YOUR NEXT OBSESSION</p><h2>Explore anime</h2></div>
-        <span class="section-note">A growing collection, picked for you.</span>
+    <section class="toolbar" id="discover">
+      <div><p class="eyebrow">THE LIBRARY</p><h2>Discover anime</h2></div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search anime..." autocomplete="off">
+        <select id="sort" aria-label="Sort anime">
+          <option value="POPULARITY_DESC">Most popular</option>
+          <option value="SCORE_DESC">Top rated</option>
+          <option value="TRENDING_DESC">Trending</option>
+          <option value="START_DATE_DESC">Newest</option>
+        </select>
       </div>
-      <div class="toolbar">
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search titles, genres..." autocomplete="off"></label>
-        <select id="languageFilter" aria-label="Filter by audio language"><option value="all">All audio</option><option value="Hindi">Hindi dub</option><option value="Japanese">Japanese audio</option><option value="English">English dub</option></select>
-        <select id="genreFilter" aria-label="Filter by genre"><option value="all">All genres</option><option>Action</option><option>Adventure</option><option>Fantasy</option><option>Drama</option><option>Comedy</option></select>
-      </div>
-      <div class="anime-grid" id="animeGrid" aria-live="polite"></div>
-      <p class="demo-note">Preview catalog: replace sample entries with titles and artwork you have permission to use.</p>
     </section>
 
-    <section class="schedule-section" id="schedule">
-      <div><p class="eyebrow">NEVER MISS A RELEASE</p><h2>Coming up next</h2><p class="muted">Add confirmed release times for the titles you are licensed to distribute.</p></div>
-      <div class="schedule-card"><div class="schedule-date"><strong>MON</strong><span>—</span></div><div><strong>Episode schedule</strong><p>Release dates will appear here when configured.</p></div><span class="schedule-arrow">↗</span></div>
+    <div class="chips" id="genres">
+      <button class="chip active" data-genre="">All</button>
+      <button class="chip" data-genre="Action">Action</button>
+      <button class="chip" data-genre="Adventure">Adventure</button>
+      <button class="chip" data-genre="Comedy">Comedy</button>
+      <button class="chip" data-genre="Drama">Drama</button>
+      <button class="chip" data-genre="Fantasy">Fantasy</button>
+      <button class="chip" data-genre="Romance">Romance</button>
+      <button class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+    </div>
+
+    <div class="status" id="status">Loading anime catalogue…</div>
+    <section class="anime-grid" id="animeGrid" aria-live="polite"></section>
+
+    <section class="info-panel" id="schedule">
+      <div><p class="eyebrow">COMING UP</p><h2>Season information</h2></div>
+      <p>Release dates and season details come from AniList. Hindi audio availability and playable video links are not supplied by this catalogue.</p>
     </section>
+
+    <footer>
+      <a class="brand" href="#"><span class="brand-mark">A</span> ANIME<span>ZTASH</span></a>
+      <p>Anime discovery, beautifully organized.</p>
+      <small>Anime metadata and artwork provided by AniList. Animeztash is an independent fan discovery project and is not affiliated with AniList.</small>
+    </footer>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">A</span> ANIMEZTASH<span class="dot">.</span></a><p>Independent anime discovery and licensed streaming.</p><span>© <span id="year"></span> Animeztash. All rights reserved.</span></footer>
-
-  <dialog id="watchDialog">
-    <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
-    <div class="player-frame" id="playerFrame"><div class="player-placeholder"><span class="play-symbol">▶</span><p>Select a licensed video source in your catalog settings.</p></div></div>
-    <div class="dialog-info"><p class="eyebrow" id="dialogMeta">ANIMEZTASH PLAYER</p><h2 id="dialogTitle">Title</h2><p id="dialogDescription" class="muted"></p><p class="license-note">Only stream videos you own or are authorized to distribute. This starter site does not include third-party episodes.</p></div>
+  <dialog id="details">
+    <button class="close" id="closeDetails" aria-label="Close">×</button>
+    <div id="detailContent"></div>
   </dialog>
   <script src="app.js"></script>
 </body>
